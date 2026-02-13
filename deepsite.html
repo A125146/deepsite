@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Creative Canvas Arts Academy | unleash your potential</title>
+  <!-- SEO meta -->
+  <meta name="description" content="Professional arts training in Painting, Sculpture, Digital Art, Photography & Fashion. Enroll or book an appointment.">
+  <!-- Artistic fonts: elegant serif / clean sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:opsz,wght@14..32,300..700&display=swap" rel="stylesheet">
+  <!-- Font Awesome icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- Lightbox CSS -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.4/css/lightbox.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --soft-beige: #faf7f2;
+      --pure-white: #ffffff;
+      --charcoal: #2e2e2e;
+      --deep-blue: #2c4c6b;
+      --terracotta: #c46b4e;
+      --warm-stone: #e8ddd0;
+      --shadow-sm: 0 20px 30px -10px rgba(0,0,0,0.05);
+      --border-light: 1px solid rgba(44,76,107,0.1);
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--soft-beige);
+      color: var(--charcoal);
+      line-height: 1.6;
+      scroll-behavior: smooth;
+    }
+
+    h1, h2, h3, h4, .heading-art {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    h2 {
+      font-size: 3.2rem;
+      margin-bottom: 2.5rem;
+      position: relative;
+      display: inline-block;
+    }
+    h2:after {
+      content: '';
+      position: absolute;
+      bottom: -12px;
+      left: 0;
+      width: 90px;
+      height: 3px;
+      background: var(--terracotta);
+    }
+
+    .container {
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 2rem 2rem;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-block;
+      padding: 1rem 2.8rem;
+      border-radius: 40px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: 0.25s ease;
+      margin-right: 1rem;
+      border: 2px solid transparent;
+      font-size: 1rem;
+    }
+    .btn-primary {
+      background: var(--deep-blue);
+      color: white;
+    }
+    .btn-primary:hover {
+      background: transparent;
+      border-color: var(--deep-blue);
+      color: var(--deep-blue);
+    }
+    .btn-outline {
+      border: 2px solid var(--terracotta);
+      color: var(--terracotta);
+    }
+    .btn-outline:hover {
+      background: var(--terracotta);
+      color: white;
+    }
+
+    /* Navigation */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.2rem 2.5rem;
+      background: rgba(250, 247, 242, 0.85);
+      backdrop-filter: blur(12px);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      border-bottom: var(--border-light);
+    }
+    .logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--deep-blue);
+    }
+    .logo span {
+      color: var(--terracotta);
+      font-style: italic;
+    }
+    .nav-links a {
+      margin-left: 2.4rem;
+      text-decoration: none;
+      color: var(--charcoal);
+      font-weight: 500;
+      transition: 0.2s;
+      border-bottom: 2px solid transparent;
+      padding-bottom: 4px;
+    }
+    .nav-links a:hover {
+      color: var(--terracotta);
+      border-bottom-color: var(--terracotta);
+    }
+
+    /* Hero */
+    .hero {
+      background: url('https://images.pexels.com/photos/5428830/pexels-photo-5428830.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2') center/cover;
+      min-height: 650px;
+      display: flex;
+      align-items: center;
+      position: relative;
+      isolation: isolate;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(95deg, rgba(250,247,242,0.9) 20%, rgba(250,247,242,0.3) 80%);
+      z-index: 1;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 700px;
+      margin-left: 5%;
+      color: var(--charcoal);
+    }
+    .hero-content h1 {
+      font-size: 4.8rem;
+      line-height: 1.1;
+      color: var(--deep-blue);
+    }
+    .hero-content h1 i {
+      color: var(--terracotta);
+      font-style: italic;
+    }
+    .hero-content p {
+      font-size: 1.4rem;
+      margin: 1.5rem 0 2.2rem;
+      color: #3e3e3e;
+    }
+
+    /* course cards */
+    .course-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2.2rem;
+      margin: 3rem 0;
+    }
+    .course-card {
+      background: var(--pure-white);
+      border-radius: 30px;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.3s ease;
+    }
+    .course-card:hover {
+      transform: translateY(-8px);
+    }
+    .card-img {
+      height: 240px;
+      background-size: cover;
+      background-position: center;
+    }
+    .card-content {
+      padding: 2rem;
+    }
+    .card-content h3 {
+      font-size: 2rem;
+      color: var(--deep-blue);
+      margin-bottom: 0.5rem;
+    }
+    .details {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin: 1rem 0;
+      font-size: 0.95rem;
+    }
+    .badge {
+      background: var(--deep-blue);
+      color: white;
+      padding: 0.3rem 1rem;
+      border-radius: 30px;
+      font-weight: 600;
+    }
+    .price {
+      color: var(--terracotta);
+      font-weight: 700;
+      font-size: 1.2rem;
+    }
+
+    /* masonry gallery */
+    .masonry-gallery {
+      column-count: 3;
+      column-gap: 1.5rem;
+      margin: 3rem 0 4rem;
+    }
+    .gallery-item {
+      break-inside: avoid;
+      margin-bottom: 1.5rem;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: 0.2s;
+    }
+    .gallery-item:hover {
+      transform: scale(1.02);
+    }
+    .gallery-item img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    @media (max-width: 800px) { .masonry-gallery { column-count: 2; } }
+    @media (max-width: 500px) { .masonry-gallery { column-count: 1; } }
+
+    /* appointment form + map area */
+    .appointment-grid {
+      display: grid;
+      grid-template-columns: 1.6fr 1fr;
+      gap: 2.5rem;
+      background: var(--pure-white);
+      border-radius: 40px;
+      padding: 2.5rem;
+      box-shadow: var(--shadow-sm);
+    }
+    .form-card input, .form-card select, .form-card textarea {
+      width: 100%;
+      padding: 1rem 1.2rem;
+      border: 1px solid #ddd2c2;
+      border-radius: 50px;
+      font-family: 'Inter', sans-serif;
+      background: #fefcf8;
+      margin-bottom: 1.3rem;
+    }
+    .form-card input:focus, .form-card select:focus, .form-card textarea:focus {
+      outline: none;
+      border-color: var(--terracotta);
+    }
+    .map-placeholder {
+      background: #d3cdc1;
+      height: 220px;
+      border-radius: 30px;
+      background-image: url('https://images.pexels.com/photos/1118872/pexels-photo-1118872.jpeg?auto=compress&cs=tinysrgb&w=600');
+      background-size: cover;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--deep-blue);
+      font-weight: 600;
+      border: 3px solid white;
+    }
+    .contact-details {
+      background: #f8f2ea;
+      padding: 2rem;
+      border-radius: 28px;
+      margin-top: 2rem;
+    }
+    .contact-details i {
+      color: var(--terracotta);
+      width: 30px;
+    }
+
+    /* footer */
+    footer {
+      background: var(--deep-blue);
+      color: #f0ece5;
+      padding: 3rem 2rem 2rem;
+      border-radius: 40px 40px 0 0;
+      margin-top: 5rem;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px,1fr));
+      gap: 2rem;
+    }
+    .social a {
+      color: white;
+      font-size: 1.8rem;
+      margin-right: 1.5rem;
+      transition: 0.2s;
+    }
+    .social a:hover { color: var(--terracotta); }
+
+    /* responsive */
+    @media (max-width: 900px) {
+      .appointment-grid { grid-template-columns: 1fr; }
+      .hero-content h1 { font-size: 3.8rem; }
+      nav { flex-direction: column; gap: 0.8rem; }
+      .nav-links a { margin: 0 1rem; }
+    }
+  </style>
+</head>
+<body>
+  <!-- navigation -->
+  <nav>
+    <div class="logo">Creative Canvas<span>.</span></div>
+    <div class="nav-links">
+      <a href="#home">Home</a>
+      <a href="#courses">Courses</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#appointment">Book</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+
+  <!-- HERO SECTION -->
+  <section id="home" style="scroll-margin-top: 80px;">
+    <div class="hero">
+      <div class="hero-content">
+        <h1>Unleash Your <i>Creative Potential</i></h1>
+        <p>Professional arts training for beginners to advanced artists</p>
+        <a href="#" class="btn btn-primary">Enroll Now</a>
+        <a href="#appointment" class="btn btn-outline">Book Appointment</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- COURSES SECTION (5 courses with image, description, duration, level, fees) -->
+  <section id="courses" style="scroll-margin-top: 100px; padding: 3rem 0;">
+    <div class="container">
+      <h2>Artistic paths</h2>
+      <div class="course-grid">
+        <!-- 1 Painting -->
+        <div class="course-card">
+          <div class="card-img" style="background-image: url('https://images.pexels.com/photos/1284354/pexels-photo-1284354.jpeg?auto=compress&cs=tinysrgb&w=600');"></div>
+          <div class="card-content">
+            <h3>Painting & Fine Arts</h3>
+            <p>Watercolor, acrylic, oil painting & sketching techniques.</p>
+            <div class="details"><span class="badge">3 months</span> <span class="badge">Beginner→Adv</span></div>
+            <p class="price">$250 / month</p>
+          </div>
+        </div>
+        <!-- 2 Sculpture -->
+        <div class="course-card">
+          <div class="card-img" style="background-image: url('https://images.pexels.com/photos/3925866/pexels-photo-3925866.jpeg?auto=compress&cs=tinysrgb&w=600');"></div>
+          <div class="card-content">
+            <h3>Sculpture & Clay Modeling</h3>
+            <p>Hands-on clay modeling, 3D sculpting, artistic forms.</p>
+            <div class="details"><span class="badge">4 months</span> <span class="badge">Beginner/Int</span></div>
+            <p class="price">$300 / month</p>
+          </div>
+        </div>
+        <!-- 3 Digital Art -->
+        <div class="course-card">
+          <div class="card-img" style="background-image: url('https://images.pexels.com/photos/577585/pexels-photo-577585.jpeg?auto=compress&cs=tinysrgb&w=600');"></div>
+          <div class="card-content">
+            <h3>Digital Art & Graphic Design</h3>
+            <p>Digital illustration, Photoshop, branding & visual design.</p>
+            <div class="details"><span class="badge">3 months</span> <span class="badge">All levels</span></div>
+            <p class="price">$280 / month</p>
+          </div>
+        </div>
+        <!-- 4 Photography -->
+        <div class="course-card">
+          <div class="card-img" style="background-image: url('https://images.pexels.com/photos/3811774/pexels-photo-3811774.jpeg?auto=compress&cs=tinysrgb&w=600');"></div>
+          <div class="card-content">
+            <h3>Photography & Visual Storytelling</h3>
+            <p>Lighting, composition, editing & creative storytelling.</p>
+            <div class="details"><span class="badge">2 months</span> <span class="badge">Beginner</span></div>
+            <p class="price">$220 / month</p>
+          </div>
+        </div>
+        <!-- 5 Fashion & Textile Design -->
+        <div class="course-card">
+          <div class="card-img" style="background-image: url('https://images.pexels.com/photos/5428847/pexels-photo-5428847.jpeg?auto=compress&cs=tinysrgb&w=600');"></div>
+          <div class="card-content">
+            <h3>Fashion & Textile Design</h3>
+            <p>Fashion illustration, fabric study, styling techniques.</p>
+            <div class="details"><span class="badge">4 months</span> <span class="badge">Intermediate</span></div>
+            <p class="price">$320 / month</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY SECTION (masonry + lightbox) -->
+  <section id="gallery" style="scroll-margin-top: 100px; background: #f3ede5; padding: 3rem 0;">
+    <div class="container">
+      <h2>Student & exhibition works</h2>
+      <div class="masonry-gallery">
+        <a href="https://images.pexels.com/photos/1021270/pexels-photo-1021270.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" data-lightbox="arts" data-title="Student artwork on display"><div class="gallery-item"><img src="https://images.pexels.com/photos/1021270/pexels-photo-1021270.jpeg?auto=compress&cs=tinysrgb&w=600" alt="gallery painting"></div></a>
+        <a href="https://images.pexels.com/photos/2740956/pexels-photo-2740956.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" data-lightbox="arts" data-title="Close-up colorful palette"><div class="gallery-item"><img src="https://images.pexels.com/photos/2740956/pexels-photo-2740956.jpeg?auto=compress&cs=tinysrgb&w=600" alt="paint palette"></div></a>
+        <a href="https://images.pexels.com/photos/3925866/pexels-photo-3925866.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" data-lightbox="arts" data-title="Sculpture exhibition"><div class="gallery-item"><img src="https://images.pexels.com/photos/3925866/pexels-photo-3925866.jpeg?auto=compress&cs=tinysrgb&w=600" alt="sculpture display"></div></a>
+        <a href="https://images.pexels.com/photos/301912/pexels-photo-301912.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" data-lightbox="arts" data-title="Digital artwork on large screen"><div class="gallery-item"><img src="https://images.pexels.com/photos/301912/pexels-photo-301912.jpeg?auto=compress&cs=tinysrgb&w=600" alt="digital screen"></div></a>
+        <a href="https://images.pexels.com/photos/733174/pexels-photo-733174.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" data-lightbox="arts" data-title="DSLR camera in studio"><div class="gallery-item"><img src="https://images.pexels.com/photos/733174/pexels-photo-733174.jpeg?auto=compress&cs=tinysrgb&w=600" alt="photography"></div></a>
+        <a href="https://images.pexels.com/photos/5428835/pexels-photo-5428835.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" data-lightbox="arts" data-title="Sculpture detail"><div class="gallery-item"><img src="https://images.pexels.com/photos/5428835/pexels-photo-5428835.jpeg?auto=compress&cs=tinysrgb&w=600" alt="clay detail"></div></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- APPOINTMENT + CONTACT (combined) -->
+  <section id="appointment" style="scroll-margin-top: 100px; padding: 3rem 0;">
+    <div class="container">
+      <h2>Book your visit</h2>
+      <div class="appointment-grid">
+        <!-- left: booking form -->
+        <div class="form-card">
+          <form id="bookingForm" onsubmit="return bookDemo()">
+            <input type="text" placeholder="Full Name *" id="fullName" required>
+            <input type="email" placeholder="Email *" id="email" required>
+            <input type="tel" placeholder="Phone Number">
+            <select id="courseSelect">
+              <option>Painting & Fine Arts</option>
+              <option>Sculpture & Clay Modeling</option>
+              <option>Digital Art & Graphic Design</option>
+              <option>Photography & Visual Storytelling</option>
+              <option>Fashion & Textile Design</option>
+            </select>
+            <input type="date" id="prefDate" required>
+            <textarea rows="3" placeholder="Your message..."></textarea>
+            <button type="submit" class="btn btn-primary" style="border:none; cursor:pointer;">Request Appointment</button>
+            <p id="formFeedback" style="margin-top: 1rem;"></p>
+          </form>
+        </div>
+        <!-- right: map & contact details -->
+        <div>
+          <div class="map-placeholder">
+            <span style="background: rgba(255,255,255,0.8); padding:0.4rem 1.5rem; border-radius:40px;">📍 123 Art Street, NYC</span>
+          </div>
+          <div class="contact-details" id="contact">
+            <h3 style="color: var(--deep-blue);">Creative Canvas Arts Academy</h3>
+            <p><i class="fas fa-map-pin"></i> 123 Art Street, Downtown, New York, NY 10001</p>
+            <p><i class="fas fa-phone-alt"></i> +1 (555) 123-4567</p>
+            <p><i class="fas fa-envelope"></i> info@creativecanvasacademy.com</p>
+            <p><i class="fas fa-globe"></i> www.creativecanvasacademy.com</p>
+            <hr style="margin: 1rem 0;">
+            <p><i class="fas fa-clock"></i> Mon–Fri: 9am–6pm<br>Sat: 10am–4pm<br>Sun: Closed</p>
+            <div class="social" style="margin-top: 1.5rem;">
+              <a href="#"><i class="fab fa-instagram"></i></a>
+              <a href="#"><i class="fab fa-facebook-f"></i></a>
+              <a href="#"><i class="fab fa-pinterest"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-grid container" style="padding:0;">
+      <div>
+        <h3 style="color:white; font-family: 'Cormorant Garamond';">Creative Canvas<span style="color:var(--terracotta);">.</span></h3>
+        <p>Where imagination takes form.</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <p><a href="#home" style="color:#ccc; text-decoration:none;">Home</a><br>
+        <a href="#courses" style="color:#ccc;">Courses</a><br>
+        <a href="#gallery" style="color:#ccc;">Gallery</a><br>
+        <a href="#appointment" style="color:#ccc;">Book</a></p>
+      </div>
+      <div>
+        <h4>Connect</h4>
+        <div class="social">
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+    </div>
+    <hr style="border-color:#3f5f79; margin:2rem 0 1rem;">
+    <p style="text-align:center;">© 2025 Creative Canvas Arts Academy. All rights reserved.</p>
+  </footer>
+
+  <!-- Lightbox JS -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.4/js/lightbox.min.js"></script>
+  <script>
+    function bookDemo() {
+      const name = document.getElementById('fullName')?.value.trim();
+      const email = document.getElementById('email')?.value.trim();
+      const date = document.getElementById('prefDate')?.value;
+      const feedback = document.getElementById('formFeedback');
+      if (!name || !email || !date) {
+        feedback.innerHTML = 'Please fill name, email and date.';
+        feedback.style.color = 'var(--terracotta)';
+        return false;
+      }
+      if (!email.includes('@')) {
+        feedback.innerHTML = 'Valid email required.';
+        return false;
+      }
+      feedback.innerHTML = '✓ Appointment requested. We’ll reply within 24h.';
+      feedback.style.color = 'var(--deep-blue)';
+      return false; // no page reload
+    }
+
+    lightbox.option({ 'resizeDuration': 200, 'wrapAround': true });
+  </script>
+</body>
+</html>
